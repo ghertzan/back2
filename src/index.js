@@ -47,6 +47,9 @@ app.get("/", (req, res) => {
 	res.render("home", { title: "HOME" });
 });
 
+app.use("/api/sessions", userRoutes);
+app.use("/", viewRoutes);
+
 initConnectionMongo()
 	.then((res) => console.log("Connected to MongoDB"))
 	.catch((err) => console.error(err));

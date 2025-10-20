@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { createHash, isValidHash, generateToken } from "../utils";
+import { createHash, isValidHash, generateToken } from "../utils/index.js";
 import userModel from "../models/user.model.js";
 import passport from "passport";
 
@@ -45,7 +45,7 @@ router.get("/failRegister", (req, res) => {
 
 //Login
 //Sin MW
-router("/login", async (req, res) => {
+router.post("/login", async (req, res) => {
 	const { email, password } = req.body;
 	try {
 		const userExist = await userModel.findOne({ email: email });

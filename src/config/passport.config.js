@@ -1,7 +1,7 @@
 import passport from "passport";
 import local from "passport-local";
 import userModel from "../models/user.model.js";
-import { createHash, isValidHash } from "../utils.js";
+import { createHash, isValidHash } from "../utils/index.js";
 import jwt, { ExtractJwt } from "passport-jwt";
 import "dotenv/config";
 

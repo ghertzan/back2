@@ -12,7 +12,7 @@ router.get("/login", (req, res) => {
 });
 
 router.get("/profile", (req, res) => {
-	const cookieToken = req.cookies.get("authCookie");
+	const cookieToken = req.cookies["authCookie"];
 	const user = tokenVerify(cookieToken);
 	res.render("profile", { title: "Perfil", user: user.user });
 });
